@@ -5,6 +5,16 @@ const team: { name: string; role: string; photo?: string }[] = [
   { name: "Sabir Bibi", role: "Project Coordinator" },
 ];
 
+function AvatarPlaceholder() {
+  return (
+    <svg viewBox="0 0 212 212" className="w-28 h-28 shrink-0" aria-hidden="true">
+      <circle cx="106" cy="106" r="106" fill="#DFE5E7" />
+      <circle cx="106" cy="82" r="38" fill="#fff" />
+      <path d="M35 184.7C45 151 73 134 106 134s61 17 71 50.7A106 106 0 0 1 35 184.7Z" fill="#fff" />
+    </svg>
+  );
+}
+
 export default function Team() {
   return (
     <section id="team" className="w-full scroll-mt-15 sm:scroll-mt-16 border-t border-black/10 bg-neutral-50 py-14">
@@ -18,9 +28,11 @@ export default function Team() {
         <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {team.map(({ name, role, photo }) => (
             <li key={name} className="rounded-lg border border-black/10 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
-              <div className="mx-auto w-36 aspect-[7/9] overflow-hidden rounded-xl bg-white">
-                {photo && (
+              <div className="mx-auto flex w-36 aspect-[7/9] items-center justify-center overflow-hidden rounded-xl bg-white">
+                {photo ? (
                   <img src={photo} alt={name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                ) : (
+                  <AvatarPlaceholder />
                 )}
               </div>
               <div className="mt-5 border-t border-black/10 pt-4">
