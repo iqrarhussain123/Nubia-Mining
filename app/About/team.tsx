@@ -7,21 +7,27 @@ const team: { name: string; role: string; photo?: string }[] = [
 
 export default function Team() {
   return (
-    <section id="team" className="w-full scroll-mt-15 sm:scroll-mt-16 bg-white py-14">
+    <section id="team" className="w-full scroll-mt-15 sm:scroll-mt-16 border-t border-black/10 bg-neutral-50 py-14">
       <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-16">
         <h2 className="text-neutral-800 text-3xl md:text-4xl font-libre font-bold">Our Team</h2>
         <div className="mt-3 w-20 h-[3px] bg-red-600" />
+        <p className="mt-3 max-w-2xl text-neutral-600 text-[16px] md:text-[17px] leading-relaxed">
+          The people behind our operations, projects and compliance.
+        </p>
 
-        <ul className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+        <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {team.map(({ name, role, photo }) => (
-            <li key={name} className="flex flex-col items-center text-center">
-              <div className="w-32 aspect-[7/9] overflow-hidden rounded-xl border border-black/10 bg-[#efeeea]">
+            <li key={name} className="rounded-lg border border-black/10 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+              <div className="mx-auto w-36 aspect-[7/9] overflow-hidden rounded-xl bg-[#efeeea]">
                 {photo && (
                   <img src={photo} alt={name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                 )}
               </div>
-              <h3 className="mt-4 text-neutral-800 font-bold text-[17px]">{name}</h3>
-              <p className="mt-1 text-neutral-600 text-[14px] leading-snug">{role}</p>
+              <div className="mt-5 border-t border-black/10 pt-4">
+                <h3 className="text-neutral-800 font-bold text-[18px]">{name}</h3>
+                <div className="mt-2 w-10 h-[2px] bg-red-600" />
+                <p className="mt-2 text-neutral-600 text-[14px] leading-relaxed">{role}</p>
+              </div>
             </li>
           ))}
         </ul>
