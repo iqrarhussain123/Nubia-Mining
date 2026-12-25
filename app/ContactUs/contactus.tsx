@@ -1,79 +1,37 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 
-export default function Page() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [ShownText, setShownText] = useState("Send Email");
-  const [ButtonColor, setButtonColor] = useState(
-    "bg-blue-500/85 hover:bg-blue-500"
-  );
+const field =
+  "mt-2 w-full rounded-md border border-black/15 bg-white p-3 text-neutral-800 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-red-600/40";
 
-  const handleSubmit = async (e: React.FormEvent) => {
+export default function ContactForm() {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setShownText("Email Sent");
-    setButtonColor("bg-emerald-500/85 hover:bg-emerald-500");
+    const data = new FormData(e.currentTarget);
+    const subject = encodeURIComponent(`Website enquiry from ${data.get("name")}`);
+    const email = data.get("email");
+    const body = encodeURIComponent(`${data.get("message")}${email ? `\n\nReply to: ${email}` : ""}`);
+    window.location.href = `mailto:support@nubiamining.com?subject=${subject}&body=${body}`;
   };
 
   return (
-    <div className="w-[90%] max-w-140 bg-[#101C2E] border border-white/10 p-8 shadow-lg">
-      <h1 className="text-3xl font-bold text-slate-100 mb-2 text-center">
-        Contact Us
-      </h1>
-      <p className="text-center text-slate-400 text-sm mb-6">
-        Send us a message and we’ll respond as soon as possible.
-      </p>
-
-      <form className="space-y-5" onSubmit={handleSubmit}>
-        <div>
-          <label className="block text-slate-300 text-sm mb-2">Name</label>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Enter your name"
-            className="w-full bg-[#0F1B2D] text-slate-200 placeholder:text-slate-500
-                       border border-white/10 p-3 focus:outline-none focus:ring-2 focus:ring-blue-400/50"
-            required
-          />
-        </div>
-
-        <div>
-          <label className="block text-slate-300 text-sm mb-2">
-            Email (optional)
-          </label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
-            className="w-full bg-[#0F1B2D] text-slate-200 placeholder:text-slate-500
-                       border border-white/10 p-3 focus:outline-none focus:ring-2 focus:ring-blue-400/50"
-          />
-        </div>
-
-        <div>
-          <label className="block text-slate-300 text-sm mb-2">Message</label>
-          <textarea
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            placeholder="Write your message"
-            className="w-full bg-[#0F1B2D] text-slate-200 placeholder:text-slate-500
-                       border border-white/10 p-3 h-32 resize-none
-                       focus:outline-none focus:ring-2 focus:ring-blue-400/50"
-            required
-          />
-        </div>
-
-        <button
-          type="submit"
-          className={`${ButtonColor} w-full text-slate-100 py-3 font-semibold transition-all duration-300`}
-        >
-          {ShownText}
-        </button>
-      </form>
-    </div>
+    <form className="mt-6 space-y-5" onSubmit={handleSubmit}>
+      <label className="block text-sm font-semibold text-neutral-700">
+        Name
+        <input name="name" type="text" placeholder="Enter your name" required className={field} />
+      </label>
+      <label className="block text-sm font-semibold text-neutral-700">
+        Email (optional)
+        <input name="email" type="email" placeholder="Enter your email" className={field} />
+      </label>
+      <label className="block text-sm font-semibold text-neutral-700">
+        Message
+        <textarea name="message" placeholder="Write your message" required className={`${field} h-32 resize-none`} />
+      </label>
+      <button type="submit" className="w-full rounded-md bg-red-600/85 py-3 font-bold text-white transition-colors hover:bg-red-600">
+        Open in Email App
+      </button>
+    </form>
   );
 }
