@@ -77,7 +77,7 @@ export default function Page() {
               title="Nubia Mining Location"
               className="w-full flex-1 min-h-80"
               loading="lazy"
-              src="https://www.google.com/maps?q=House+17,+Street+22,+F-6/2,+Islamabad&output=embed"
+              src="https://www.google.com/maps?q=Islamabad,+Pakistan&output=embed"
             />
           </div>
 
