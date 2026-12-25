@@ -1,12 +1,13 @@
 "use client";
 
 import Assets from "./assets";
+import Team from "./team";
 
 export default function Page() {
   return (
     <div className="bodyelement relative w-full h-auto flex flex-col items-center justify-center bg-white">
       {/* Hero Section */}
-      <div className="relative w-full md:h-160 h-140 flex items-center justify-center bg-[url('/aboutmain.jpg')] bg-cover bg-center">
+      <div id="about" className="scroll-mt-15 sm:scroll-mt-16 relative w-full md:h-160 h-140 flex items-center justify-center bg-[url('/aboutmain.jpg')] bg-cover bg-center">
         <div className="absolute inset-0 bg-black/35" />
 
         <div className="relative h-auto text-2xl font-semibold font-sans w-[90%] px-2 flex justify-center md:justify-start">
@@ -18,7 +19,7 @@ export default function Page() {
             <h1 className="onstartanimation delay-200 text-[22px] md:text-[24px] text-neutral-800 font-bold leading-snug">
               We manage the full value chain—from exploration to processing and trade of gold,
               PGMs, and critical minerals—guided by OECD, LBMA, and JORC standards to ensure
-              ethical, transparent, and fully traceable operations worldwide.abo
+              ethical, transparent, and fully traceable operations worldwide.
             </h1>
 
             {/* sharp divider */}
@@ -34,7 +35,7 @@ export default function Page() {
       </div>
 
       {/* Our Approach */}
-      <div className="relative w-full py-12 px-4 md:px-8 lg:px-16 bg-white">
+      <div id="mission" className="scroll-mt-15 sm:scroll-mt-16 relative w-full py-12 px-4 md:px-8 lg:px-16 bg-white">
         <div className="mx-auto max-w-7xl">
           <h1 className="text-neutral-800 text-3xl md:text-4xl font-libre font-bold">
             Our Approach
@@ -58,7 +59,7 @@ export default function Page() {
       </div>
 
       {/* Locations */}
-      <div className="relative w-full py-10 px-4 md:px-8 lg:px-16 bg-white">
+      <div id="locations" className="scroll-mt-15 sm:scroll-mt-16 relative w-full py-10 px-4 md:px-8 lg:px-16 bg-white">
         <div className="mx-auto max-w-7xl">
           <h1 className="text-neutral-800 text-3xl md:text-4xl font-libre font-bold">
             Locations
@@ -150,6 +151,9 @@ export default function Page() {
 
       {/* Assets */}
       <Assets />
+
+      {/* Team */}
+      <Team />
     </div>
   );
 }
