@@ -66,7 +66,7 @@ const assets: Asset[] = useMemo(
   const [active, setActive] = useState(0);
 
   return (
-    <section className="w-full bg-white py-14">
+    <section id="assets" className="w-full scroll-mt-15 sm:scroll-mt-16 bg-white py-14">
       <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-16">
         {/* Header */}
         <div className="flex flex-col gap-3">
