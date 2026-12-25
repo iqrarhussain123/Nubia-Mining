@@ -1,4 +1,6 @@
 import {Vend_Sans} from "next/font/google";
+import Link from "next/link";
+import SectionLink from "./sectionlink";
 
 const cormorant = Vend_Sans({
     subsets: ['latin'],
@@ -34,16 +36,14 @@ export default function Header({Selection}:{Selection: number}){
         <div className="relative w-[85%] md:w-[65%] lg:w-[45%] h-full flex flex-row items-center justify-between z-2">
             <a className={`relative w-full h-full list-none onstartheaderanimation1 text-gray-200/90 flex items-center text-[14px] sm:text-[15px] font-sans hover:text-yellow-500/85 justify-center sm:px-1 ${(Selection==1)? "text-yellow-500/85":"text-gray-200/90"}`} href="/Home">Home</a>
             <div className="w-1 h-[65%] onstarthaderline1 bg-white/60" ></div>
-            <a className={`relative w-full h-full list-none onstartheaderanimation2 text-gray-200/90 flex items-center text-[14px] sm:text-[15px] font-sans hover:text-yellow-500/85 justify-center sm:px-1 ${(Selection==2)? "text-yellow-500/85":"text-gray-200/90"} group`} href="/About">About us
-            <div className="absolute top-14 p-2 border-l border-white/80 left-0 h-auto w-auto min-w-35 bg-blue-900/95 hidden group-hover:block pointer-events-auto z-1">
-            <>
-            <li className="text-white/65 p-1 hover:text-white/75 hover:underline decoration-white/70">About Nubia</li>
-            {/* <li className="text-white/65 p-1 hover:text-white/75 hover:underline decoration-white/70">Mission</li> */}
-            <li className="text-white/65 p-1 hover:text-white/75 hover:underline decoration-white/70">Locations</li>
-            <li className="text-white/65 p-1 hover:text-white/75 hover:underline decoration-white/70">Assets</li>
-            </>
+            <div className={`relative w-full h-full onstartheaderanimation2 flex items-center justify-center group ${(Selection==2)? "text-yellow-500/85":"text-gray-200/90"}`}>
+            <Link className="w-full h-full flex items-center justify-center text-[14px] sm:text-[15px] font-sans hover:text-yellow-500/85 sm:px-1" href="/About">About us</Link>
+            <ul className="absolute top-14 p-2 border-l border-white/80 left-0 h-auto w-auto min-w-35 bg-blue-900/95 hidden group-hover:block group-has-[:focus-visible]:block z-1 text-[14px] sm:text-[15px] font-sans">
+            {[["About Nubia","about"],["Locations","locations"],["Assets","assets"],["Our Team","team"]].map(([label,id]) => (
+                <li key={id}><SectionLink className="block text-white/65 p-1 hover:text-white/75 hover:underline decoration-white/70" id={id} label={label} /></li>
+            ))}
+            </ul>
             </div>
-            </a>
             <div className="w-1 h-[65%] onstarthaderline2 bg-white/60" ></div>
             <a className={`relative w-full h-full list-none onstartheaderanimation3 text-gray-200/90 flex items-center text-[14px] sm:text-[15px] font-sans hover:text-yellow-500/85 justify-center sm:px-1 ${(Selection==3)? "text-yellow-500/85":"text-gray-200/90"}`} href="/Products">Products</a>
             <div className="w-1 h-[65%] onstarthaderline3 bg-white/60" ></div>
