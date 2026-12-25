@@ -43,6 +43,7 @@ export default function Footer(){
             <a className="block cursor-pointer mt-4 text-[13px] w-35 sm:w-40 md:w-full text-yellow-100/55 hover:text-white/85" href="https://wa.me/0516162000" target="_blank">051 616 2000</a>
             <a className="block cursor-pointer text-[13px] w-35 sm:w-40 md:w-full text-yellow-100/55 hover:text-white/85" href="https://wa.me/0516164000" target="_blank">051 616 4000</a>
             <a className="cursor-pointer text-[13px] w-35 sm:w-40 md:w-full text-yellow-100/55 flex flex-row flex-wrap hover:text-white/85" href="mailto:support@nubiamining.com" target="_blank"><span>support@nubia</span><span>mining.com</span></a>
+            <a className="cursor-pointer text-[13px] w-35 sm:w-40 md:w-full text-yellow-100/55 flex flex-row flex-wrap hover:text-white/85" href="mailto:support@nubiamining.com" target="_blank"><span>hr@nubia</span><span>mining.com</span></a>
             </li>
         </div>
         <div className="relative w-[90%] border-t md:text-[12px] border-gray-300/65 h-auto text-center text-gray-300/85 text-[10px] mt-8 py-2 pb-10">@nubiamining. |  All Rights Reserved</div>
