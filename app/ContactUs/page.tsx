@@ -1,145 +1,93 @@
-"use client";
 import ContactUs from "./contactus";
+
+const cards = [
+  {
+    title: "Phone",
+    note: "Monday to Friday, 9:00 AM – 6:00 PM",
+    links: [
+      { label: "051 616 2000", href: "tel:+92516162000" },
+      { label: "051 616 4000", href: "tel:+92516164000" },
+    ],
+  },
+  {
+    title: "Email",
+    note: "Responses within one business day",
+    links: [
+      { label: "support@nubiamining.com", href: "mailto:support@nubiamining.com" },
+      { label: "hr@nubiamining.com", href: "mailto:hr@nubiamining.com" },
+    ],
+  },
+];
 
 export default function Page() {
   return (
-    <div className="relative w-full bg-[#0F1B2D]">
-      {/* HERO */}
-      <section className="relative w-full border-b border-slate-700/40">
-        <div className="mx-auto max-w-7xl px-6 py-16">
-          <h1 className="text-slate-100 text-4xl md:text-5xl font-libre font-bold tracking-tight">
-            Contact Us
-          </h1>
-
-          {/* theme accent (use your red) */}
-          <div className="mt-3 w-20 h-[2px] bg-red-500/70" />
-
-          <p className="mt-6 max-w-2xl text-slate-300 text-[16px] md:text-[17px] leading-relaxed">
-            Whether you are enquiring about our products, services, partnerships, or general
-            information, our team is available to assist you.
-          </p>
-        </div>
-      </section>
-
-      {/* CONTACT CARDS */}
-      <section className="relative w-full">
-        <div className="mx-auto max-w-7xl px-6 py-14 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* PHONE */}
-          <div className="border border-slate-700/40 bg-[#101C2E] p-8">
-            <h3 className="text-slate-100 text-xl font-semibold">Phone</h3>
-            <p className="mt-1 text-slate-400 text-sm">
-              Monday to Friday, 9:00 AM – 6:00 PM
+    <div className="bodyelement relative w-full bg-white">
+      <div className="relative w-full h-110 md:h-130 flex items-center justify-center bg-[url('/aboutimg3.jpg')] bg-cover bg-center">
+        <div className="absolute inset-0 bg-black/35" />
+        <div className="relative w-full max-w-7xl px-4 md:px-8 lg:px-16 flex justify-center md:justify-start">
+          <div className="onstartanimation [animation-delay:0.2s] w-full max-w-140 p-6 py-8 bg-white/95 shadow-lg border border-black/10">
+            <p className="text-neutral-500 font-mono text-[14px]">Nubia Mining / Contact</p>
+            <h1 className="mt-3 text-[22px] md:text-[24px] text-neutral-800 font-bold leading-snug">
+              Talk to us about products, services and partnerships.
+            </h1>
+            <div className="my-3 w-full h-0.5 bg-red-600/80" />
+            <p className="text-[14px] md:text-[15px] text-neutral-600 leading-relaxed">
+              Whether you are enquiring about our operations or looking for general information, our
+              team is available to assist you.
             </p>
-
-            <div className="mt-6 space-y-2 text-slate-300">
-              <p className="tracking-wide">051 616 2000</p>
-              <p className="tracking-wide">051 616 4000</p>
-            </div>
           </div>
+        </div>
+      </div>
 
-          {/* EMAIL */}
-          <div className="border border-slate-700/40 bg-[#101C2E] p-8">
-            <h3 className="text-slate-100 text-xl font-semibold">Email</h3>
-            <p className="mt-1 text-slate-400 text-sm">
-              Responses within one business day
-            </p>
+      <section className="w-full py-14">
+        <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-16">
+          <h2 className="text-neutral-800 text-3xl md:text-4xl font-libre font-bold">Get in Touch</h2>
+          <div className="mt-3 w-20 h-[3px] bg-red-600" />
 
-            <div className="mt-6 space-y-2 text-slate-300">
-              <p className="tracking-wide">support@nubiamining.com</p>
-              <p className="tracking-wide">hr@nubiamining.com</p>
-            </div>
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {cards.map(({ title, note, links }) => (
+              <div key={title} className="rounded-lg border border-black/10 bg-white p-6 shadow-sm">
+                <h3 className="text-neutral-800 text-xl font-bold">{title}</h3>
+                <div className="mt-2 w-10 h-[2px] bg-red-600" />
+                <p className="mt-3 text-neutral-500 text-sm">{note}</p>
+                <ul className="mt-4 space-y-2">
+                  {links.map(({ label, href }) => (
+                    <li key={href}>
+                      <a className="text-neutral-800 font-semibold hover:underline underline-offset-4 break-all" href={href}>{label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* MAP + FORM */}
-      <section className="relative w-full border-t border-slate-700/40">
-        <div className="mx-auto max-w-7xl px-6 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* MAP */}
-          <div className="lg:col-span-5 border border-slate-700/40 bg-[#101C2E]">
-            <div className="px-6 py-4 border-b border-slate-700/40">
-              <h3 className="text-slate-100 font-semibold">Our Location</h3>
-              <p className="text-slate-400 text-sm mt-1">Islamabad, Pakistan</p>
+      <section className="w-full border-t border-black/10 bg-neutral-50 py-14">
+        <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-5 flex flex-col overflow-hidden rounded-lg border border-black/10 bg-white shadow-sm">
+            <div className="p-6">
+              <h3 className="text-neutral-800 text-xl font-bold">Our Location</h3>
+              <div className="mt-2 w-10 h-[2px] bg-red-600" />
+              <p className="mt-3 text-neutral-600 text-sm leading-relaxed">
+                House No. 17, Street No. 22, Sector F-6/2, Islamabad, Pakistan
+              </p>
             </div>
-
-            <div className="aspect-[4/3] w-full">
-              <iframe
-                title="Nubia Mining Location"
-                className="w-full h-full"
-                loading="lazy"
-                src="https://www.google.com/maps?q=Islamabad,+Pakistan&output=embed"
-              />
-            </div>
-
-            <div className="px-6 py-4 border-t border-slate-700/40 text-slate-300 text-sm leading-relaxed">
-              House No. 17, Street No. 22, Sector F-6/2, Islamabad, Pakistan
-            </div>
+            <iframe
+              title="Nubia Mining Location"
+              className="w-full flex-1 min-h-80"
+              loading="lazy"
+              src="https://www.google.com/maps?q=House+17,+Street+22,+F-6/2,+Islamabad&output=embed"
+            />
           </div>
 
-          {/* FORM */}
-          <div className="lg:col-span-7 border border-slate-700/40 bg-[#101C2E] p-8">
-            <h3 className="text-slate-100 text-2xl font-semibold">
-              Send Us a Message
-            </h3>
-            <p className="mt-2 text-slate-400 text-sm">
-              Complete the form below and our team will respond shortly.
-            </p>
-
-            <div className="mt-8">
-              {/* Match ContactUs inputs to this theme:
-                  input/textarea:
-                    bg-[#0F1B2D] border-slate-700/40 text-slate-200 placeholder:text-slate-500
-                  button:
-                    bg-red-500/80 hover:bg-red-500 text-slate-100 font-semibold
-              */}
-              <ContactUs />
-            </div>
+          <div className="lg:col-span-7 rounded-lg border border-black/10 bg-white p-6 md:p-8 shadow-sm">
+            <h3 className="text-neutral-800 text-2xl font-bold">Send Us a Message</h3>
+            <div className="mt-2 w-10 h-[2px] bg-red-600" />
+            <ContactUs />
           </div>
         </div>
       </section>
-
-      {/* FOOTER */}
-      <footer className="relative w-full border-t border-slate-700/40">
-        <div className="mx-auto max-w-7xl px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
-          <div>
-            <p className="text-slate-100 font-semibold">Nubia Mining</p>
-            <p className="mt-3 text-slate-400 leading-relaxed">
-              Responsible exploration, development, and trade of precious and strategic metals.
-            </p>
-          </div>
-
-          <div>
-            <p className="text-slate-100 font-semibold">Company</p>
-            <div className="mt-3 space-y-2 text-slate-400">
-              <p>About Us</p>
-              <p>Products</p>
-              <p>Services</p>
-              <p>Contact</p>
-            </div>
-          </div>
-
-          <div>
-            <p className="text-slate-100 font-semibold">Address</p>
-            <p className="mt-3 text-slate-400 leading-relaxed">
-              House No. 17, Street No. 22, Sector F-6/2, Islamabad, Pakistan
-            </p>
-          </div>
-
-          <div>
-            <p className="text-slate-100 font-semibold">Contact</p>
-            <div className="mt-3 space-y-2 text-slate-400">
-              <p>051 616 2000</p>
-              <p>051 616 4000</p>
-              <p>support@nubiamining.com</p>
-              <p>hr@nubiamining.com</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-slate-700/40 py-4 text-center text-slate-500 text-xs">
-          © {new Date().getFullYear()} Nubia Mining. All rights reserved.
-        </div>
-      </footer>
     </div>
   );
 }
