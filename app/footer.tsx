@@ -1,8 +1,5 @@
-
-
-
-
-
+import Link from "next/link";
+import SectionLink from "./sectionlink";
 
 export default function Footer(){
 
@@ -28,12 +25,14 @@ export default function Footer(){
         </div>
         <div className="relative w-full flex flex-row flex-wrap items-start justify-evenly pt-3">
             <a className="cursor-pointer list-none min-w-15 m-2 text-white/85 font-medium hover:text-yellow-500/85 hover:font-normal" href="/Home">Home</a>
-            <a className="cursor-pointer list-none min-w-15 m-2 text-white/85 font-medium hover:text-yellow-500/85 hover:font-normal md:border-l-2 md:border-gray-200/60 pl-2" href="/About">About us
-            <li className="cursor-pointer mt-4 text-[13px] text-yellow-100/55 hover:text-white/85">About Nubia</li>
-            <li className="cursor-pointer text-[13px] text-yellow-100/55 hover:text-white/85">Mission</li>
-            <li className="cursor-pointer text-[13px] text-yellow-100/55 hover:text-white/85">Locations</li>
-            <li className="cursor-pointer text-[13px] text-yellow-100/55 hover:text-white/85">Our Team</li>
-            </a>
+            <div className="list-none min-w-15 m-2 text-white/85 font-medium md:border-l-2 md:border-gray-200/60 pl-2">
+            <Link className="block hover:text-yellow-500/85 hover:font-normal" href="/About">About us</Link>
+            <ul className="mt-4">
+            {[["About Nubia","about"],["Mission","mission"],["Locations","locations"],["Assets","assets"],["Our Team","team"]].map(([label,id]) => (
+                <li key={id}><SectionLink className="block text-[13px] text-yellow-100/55 hover:text-white/85" id={id} label={label} /></li>
+            ))}
+            </ul>
+            </div>
             <a className="cursor-pointer list-none min-w-15 m-2 text-white/85 font-medium hover:text-yellow-500/85 hover:font-normal md:border-l-2 md:border-gray-200/60 pl-2" href="/Products">Products</a>
             <a className="cursor-pointer list-none min-w-15 m-2 text-white/85 font-medium hover:text-yellow-500/85 hover:font-normal" href="/Services">Services</a>
             <li className="cursor-pointer list-none min-w-15 m-2 text-white/85 font-medium hover:text-yellow-500/85 hover:font-normal md:border-l-2 md:border-gray-200/60 pl-2">Address
