@@ -18,7 +18,7 @@ export default function Team() {
         <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {team.map(({ name, role, photo }) => (
             <li key={name} className="rounded-lg border border-black/10 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
-              <div className="mx-auto w-36 aspect-[7/9] overflow-hidden rounded-xl bg-[#efeeea]">
+              <div className="mx-auto w-36 aspect-[7/9] overflow-hidden rounded-xl bg-white">
                 {photo && (
                   <img src={photo} alt={name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                 )}
