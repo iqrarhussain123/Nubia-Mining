@@ -43,6 +43,12 @@
 .font-libre {
   font-family: var(--font-libre), sans-serif;
 }
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Body styling */
 body {
   width: 100vw;
@@ -148,4 +154,3 @@ body::-webkit-scrollbar-thumb {
 .onstartheaderanimation3 { animation-delay: 1.2s; }
 .onstartheaderanimation4 { animation-delay: 1.5s; }
 .onstartheaderanimation5 { animation-delay: 1.75s; }
-
